@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tentang Kami | SeatCafé</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        /* Gaya spesifik untuk tombol kontak di halaman About */
+        .contact-info {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            text-align: left;
+        }
+        .contact-info h3 {
+            margin-bottom: 15px;
+            color: #4b3621;
+        }
+        .contact-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .contact-buttons a {
+            text-decoration: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            color: white; /* Default color, akan ditimpa oleh style.css */
+            background-color: #6d4b2f; /* Warna latar belakang default */
+        }
+        
+        /* Contoh style untuk ikon media sosial */
+        .contact-buttons .instagram-btn {
+            background-color: #E1306C;
+        }
+        .contact-buttons .email-btn {
+            background-color: #4B3621;
+        }
+        .contact-buttons .telp-btn {
+            background-color: #25D366; /* WhatsApp/Telepon */
+        }
+        
+        /* Dark Mode support untuk halaman About */
+        body.dark-mode .about {
+            background: #222;
+        }
+        body.dark-mode .about-text h2, 
+        body.dark-mode .about-text h3 {
+            color: #f5e8c7;
+        }
+        body.dark-mode .contact-info {
+            border-top: 1px solid #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>☕ SeatCafé</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Beranda</a></li>
+                <li><a href="menu.html">Menu</a></li>
+                <li><a href="about.html" class="active">Tentang Kami</a></li>
+                <li><a href="unser.html"></a></li>
+                <li><a href="register-user.html">Login</a></li>
+                <li><a href="admin.html"></a></li>
+                    <button id="modeToggle" aria-label="Toggle dark and light mode" style="background: none; border: none; cursor: pointer; color: rgb(211, 211, 211); padding: 0 5px; font-size: 1.2rem;">
+                        ☀️
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="about">
+        <div class="about-container">
+
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=900&q=80" alt="SeatCafé">
+            </div>
+
+            <div class="about-text">
+                <h2>Tentang SeatCafé</h2>
+                <p>
+                    SeatCafé adalah tempat di mana kenyamanan, cita rasa, dan suasana hangat bertemu dalam satu pengalaman.
+                    Berdiri sejak 2024, kami berkomitmen untuk menghadirkan kopi berkualitas tinggi yang diracik oleh barista profesional.
+                </p>
+
+                <p>
+                    Tidak hanya menyediakan kopi terbaik, SeatCafé juga dirancang untuk memberikan ruang tenang bagi Anda yang ingin bekerja,
+                    belajar, atau sekadar menikmati waktu santai bersama teman.
+                </p>
+
+                <h3>Visi & Misi</h3>
+                <ul>
+                    <li>Menyediakan kopi berkualitas premium.</li>
+                    <li>Menciptakan suasana nyaman seperti rumah sendiri.</li>
+                    <li>Menjadi ruang kreatif bagi masyarakat.</li>
+                </ul>
+
+                <div class="contact-info">
+                    <h3>Hubungi Kami & Sosial Media</h3>
+                    <div class="contact-buttons">
+                        <a href="mailto:info@seatcafe.com" class="email-btn">📧 Email</a>
+                        <a href="tel:+628123456789" class="telp-btn">📞 +62 812-3456-789</a>
+                        <a href="https://instagram.com/seatcafe" target="_blank" class="instagram-btn">📸 Instagram</a>
+                    </div>
+                </div>
+                </div>
+
+        </div>
+    </section>
+
+    <footer>
+      <p>© 2025 SeatCafé. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

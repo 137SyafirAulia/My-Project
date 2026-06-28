@@ -1,0 +1,70 @@
+.reservasi {
+  padding: 60px 20px;
+  max-width: 700px;
+  margin: auto;
+  text-align: center;
+}
+
+.reservasi h2 {
+  font-size: 2.4rem;
+  margin-bottom: 10px;
+  color: #4b3621;
+}
+
+.reservasi p {
+  font-size: 1.1rem;
+  margin-bottom: 25px;
+  color: #555;
+}
+
+.reservasi-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+.reservasi-form label {
+  text-align: left;
+  font-weight: 600;
+  color: #4b3621;
+}
+
+.reservasi-form input,
+.reservasi-form select {
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 1rem;
+}
+
+.reservasi-form input:focus,
+.reservasi-form select:focus {
+  border-color: #6d4b2f;
+}
+
+.btn-reservasi {
+  padding: 12px;
+  background: #4b3621;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.btn-reservasi:hover {
+  background: #6d4b2f;
+}
+
+.hasil {
+  margin-top: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  color: #4b3621;
+}

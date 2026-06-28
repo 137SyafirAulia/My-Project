@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daftar Pengguna | SeatCafé</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Menggunakan style yang sama dengan login box */
+.register-box {
+  width: 350px; margin: 50px auto; background: white; padding: 30px;
+  border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,.1);
+}
+.register-box input, .register-box select, .register-box button {
+  width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px;
+  position: relative; /* Menambahkan ini untuk potensi perbaikan z-index */
+  z-index: 5;
+}
+.register-box button {
+    z-index: 20; /* Nilai z-index yang lebih tinggi untuk tombol */
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>☕ SeatCafé</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Tentang Kami</a></li>
+      <li><a href="unser.html"></a></li>
+      <li><a href="register-user.html">Login</a></li>
+      <li><a href="admin.html"></a></li>
+          <button id="modeToggle" aria-label="Toggle dark and light mode" style="background: none; border: none; cursor: pointer; color: rgb(211, 211, 211); padding: 0 5px; font-size: 1.2rem;">
+              ☀️
+          </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="register-box">
+  <h2>Daftar Akun Baru</h2>
+
+  <input id="regName" type="text" placeholder="Nama Lengkap" required>
+  <input id="regEmail" type="email" placeholder="Email (Username)" required>
+  <input id="regPass" type="password" placeholder="Password" required>
+  <input id="regConfirmPass" type="password" placeholder="Konfirmasi Password" required>
+
+  <select id="regRole" required style="margin-top: 10px;">
+    <option value="user">Daftar sebagai Pengguna</option>
+    <option value="admin">Daftar sebagai Admin (Membutuhkan Verifikasi)</option>
+  </select>
+
+  <button onclick="registerUser()">Daftar Sekarang</button>
+
+  <p style="margin-top:15px; text-align: center;">
+    Sudah punya akun? <a href="unser.html">Login di sini</a>
+  </p>
+</div>
+
+<footer>
+  <p>© 2025 SeatCafé. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script> 
+</body>
+</html>

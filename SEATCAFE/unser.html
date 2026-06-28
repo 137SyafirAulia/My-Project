@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Pengguna | SeatCafé</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Style box login spesifik */
+.login-box {
+  width: 350px; margin: 100px auto; background: white; padding: 30px;
+  border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,.1);
+}
+/* Mengganti input dan button agar sesuai dengan style.css, tetapi mempertahankan width: 100% */
+.login-box input, .login-box button {
+  width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>☕ SeatCafé</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Tentang Kami</a></li>
+      <li><a href="unser.html"></a></li>
+      <li><a href="register-user.html">Login</a></li>
+      <li><a href="admin.html"></a></li>
+          <button id="modeToggle" aria-label="Toggle dark and light mode" style="background: none; border: none; cursor: pointer; color: rgb(211, 211, 211); padding: 0 5px; font-size: 1.2rem;">
+              ☀️
+          </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="login-box">
+  <h2>Login Pengguna</h2>
+
+  <input id="userEmail" type="email" placeholder="Masukkan Email" required>
+  <input id="userPass" type="password" placeholder="Password" required>
+
+  <button onclick="loginUser()">Login</button>
+
+  <p style="margin-top:15px; text-align: center;">
+    Belum punya akun? <a href="register-user.html">Daftar di sini</a>
+  </p>
+  <p style="margin-top:10px; text-align: center;">
+    Login sebagai admin? <a href="admin.html">Klik di sini</a>
+  </p>
+</div>
+
+<footer>
+  <p>© 2025 SeatCafé. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function loginUser() {
+    let email = document.getElementById("userEmail").value;
+    let pass  = document.getElementById("userPass").value;
+
+    if(email === "" || pass === "") {
+        alert("Isi semua data!");
+        return;
+    }
+
+    // Mengambil daftar pengguna yang terdaftar dari Local Storage
+    const users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+
+    // Mencari pengguna dengan email, password, dan role 'user' yang cocok
+    const foundUser = users.find(u => u.email === email && u.pass === pass && u.role === 'user');
+
+    if (foundUser) {
+        localStorage.setItem("loggedUser", foundUser.email);
+        localStorage.setItem("userRole", foundUser.role);
+        alert("Login Pengguna berhasil!");
+        // Diarahkan kembali ke beranda
+        window.location.href = "index.html"; 
+    } else {
+        alert("Login gagal. Cek email dan password Anda, atau pastikan Anda login sebagai Pengguna.");
+    }
+}
+</script>
+
+</body>
+</html>

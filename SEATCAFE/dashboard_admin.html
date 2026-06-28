@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SeatCafe Lengkap</title>
+    <style>
+        /* --- GAYA DASAR --- */
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+        .header {
+            background-color: #5C7A6E; /* Warna khas kafe */
+            color: white;
+            padding: 20px 30px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        .container {
+            padding: 30px;
+            max-width: 1300px;
+            margin: 20px auto;
+            display: flex; /* Untuk menempatkan kedua kartu berdampingan */
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .card {
+            background-color: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            flex: 1;
+            min-width: 450px;
+        }
+        .card-reservasi {
+            flex: 2; /* Kartu reservasi lebih lebar */
+            min-width: 600px;
+        }
+        .card h2 {
+            border-bottom: 3px solid #E1AD01;
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+            color: #444;
+        }
+
+        /* --- GAYA TABEL & EDITABLE --- */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+        th {
+            background-color: #7AA288;
+            color: white;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        /* Gaya untuk kolom yang dapat diedit (Inline Editing) */
+        [contenteditable="true"]:hover {
+            background-color: #ffffcc; /* Sorot saat hover */
+            cursor: text;
+        }
+        [contenteditable="true"]:focus {
+            outline: 2px solid #E1AD01; /* Sorot saat diklik */
+            border-radius: 2px;
+        }
+
+        /* --- GAYA BUTTON STATUS & LINK PESANAN --- */
+        .status-btn {
+            padding: 8px 12px;
+            border: none;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            width: 100px; 
+        }
+        /* Reservasi Status */
+        .status-confirmed { background-color: #28a745; color: white; }
+        .status-pending { background-color: #ffc107; color: #333; }
+        .status-cancelled { background-color: #dc3545; color: white; }
+        /* Kehadiran Status */
+        .status-hadir { background-color: #d4edda; color: #155724; }
+        .status-absen { background-color: #f8d7da; color: #721c24; }
+
+        .total-link, .aksi-link {
+            color: #751a7e;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        /* --- GAYA MODAL (POP-UP) --- */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 100; /* Pastikan di atas elemen lain */
+            left: 0;
+            top: 0;
+            width: 100%; 
+            height: 100%; 
+            overflow: auto; 
+            background-color: rgba(0,0,0,0.4); 
+            padding-top: 60px;
+        }
+        .modal-content {
+            background-color: #fefefe;
+            margin: 5% auto; 
+            padding: 30px;
+            border: 1px solid #888;
+            width: 80%; 
+            max-width: 500px;
+            border-radius: 8px;
+            position: relative;
+        }
+        .close-btn {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+        }
+        .close-btn:hover, .close-btn:focus {
+            color: #000;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .menu-list {
+            list-style: none;
+            padding: 0;
+        }
+        .menu-list li {
+            display: flex;
+            justify-content: space-between;
+            border-bottom: 1px dashed #eee;
+            padding: 5px 0;
+        }
+        .total-price {
+            margin-top: 15px;
+            padding-top: 10px;
+            border-top: 2px solid #5C7A6E;
+            font-size: 1.2em;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Admin Dashboard SeatCafe</h1>
+    </div>
+
+    <div class="container">
+
+        <div class="card card-reservasi">
+            <h2>📝 Jadwal Reservasi Hari Ini</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Tamu</th>
+                        <th>Tanggal/Jam</th>
+                        <th>Meja</th>
+                        <th>Total Pesanan</th>
+                        <th>Status</th>
+                        <th>Aksi</th> 
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="reservasi-1">
+                        <td>Ani Sudirman</td>
+                        <td contenteditable="true" onblur="saveData(1, 'tanggal_jam')">23 Nov 2025 / 19:00</td>
+                        <td>M05</td>
+                        <td>
+                            <a class="total-link" onclick="showMenuDetail('Ani Sudirman', 1)">3 Menu</a>
+                        </td>
+                        <td>
+                            <button class="status-btn status-confirmed" onclick="updateReservasiStatus(1, 'Confirmed')">Confirmed</button>
+                        </td>
+                        <td><a class="aksi-link" href="#">Detail</a></td>
+                    </tr>
+                    <tr id="reservasi-2">
+                        <td>Budi Hartono</td>
+                        <td contenteditable="true" onblur="saveData(2, 'tanggal_jam')">23 Nov 2025 / 14:30</td>
+                        <td>M01</td>
+                        <td>
+                            <a class="total-link" onclick="showMenuDetail('Budi Hartono', 2)">5 Menu</a>
+                        </td>
+                        <td>
+                            <button class="status-btn status-confirmed" onclick="updateReservasiStatus(2, 'Confirmed')">Confirmed</button>
+                        </td>
+                        <td><a class="aksi-link" href="#">Detail</a></td>
+                    </tr>
+                     <tr id="reservasi-3">
+                        <td>Citra Dewi</td>
+                        <td contenteditable="true" onblur="saveData(3, 'tanggal_jam')">24 Nov 2025 / 11:00</td>
+                        <td>M03</td>
+                        <td>
+                            <a class="total-link" onclick="showMenuDetail('Citra Dewi', 3)">2 Menu</a>
+                        </td>
+                        <td>
+                            <button class="status-btn status-pending" onclick="updateReservasiStatus(3, 'Pending')">Pending</button>
+                        </td>
+                        <td><a class="aksi-link" href="#">Konfirmasi</a></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="card">
+            <h2>👤 Kehadiran Staf Admin</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nama Staf</th>
+                        <th>Status</th>
+                        <th>Jam Masuk</th>
+                        <th>Jam Keluar</th> </tr>
+                </thead>
+                <tbody>
+                    <tr id="staf-1">
+                        <td>Dian Pratiwi</td>
+                        <td>
+                            <button class="status-btn status-hadir" onclick="updateAbsensiStatus(1, 'Hadir')">Hadir</button>
+                        </td>
+                        <td contenteditable="true" onblur="saveData(1, 'jam_masuk')">08:55</td>
+                        <td contenteditable="true" onblur="saveData(1, 'jam_keluar')">--:--</td>
+                    </tr>
+                    <tr id="staf-2">
+                        <td>Eko Setiawan</td>
+                        <td>
+                            <button class="status-btn status-hadir" onclick="updateAbsensiStatus(2, 'Hadir')">Hadir</button>
+                        </td>
+                        <td contenteditable="true" onblur="saveData(2, 'jam_masuk')">09:02</td>
+                        <td contenteditable="true" onblur="saveData(2, 'jam_keluar')">--:--</td>
+                    </tr>
+                    <tr id="staf-3">
+                        <td>Fajar Nugroho</td>
+                        <td>
+                            <button class="status-btn status-absen" onclick="updateAbsensiStatus(3, 'Absen')">Absen</button>
+                        </td>
+                        <td contenteditable="true" onblur="saveData(3, 'jam_masuk')">-</td>
+                        <td contenteditable="true" onblur="saveData(3, 'jam_keluar')">-</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <div id="menuModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Detail Pesanan</h2>
+            
+            <ul id="menuList" class="menu-list">
+                </ul>
+            
+            <div class="total-price">
+                <span>TOTAL AKHIR</span>
+                <span id="finalTotal">Rp 0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data pesanan contoh (simulasi database)
+        const orderData = {
+            1: [
+                { item: "Kopi Latte", qty: 1, price: 35000 },
+                { item: "Croissant Cokelat", qty: 2, price: 20000 }
+            ],
+            2: [
+                { item: "Cappuccino", qty: 2, price: 38000 },
+                { item: "Nasi Goreng Spesial", qty: 3, price: 50000 }
+            ],
+            3: [
+                { item: "Teh Lemon", qty: 1, price: 25000 },
+                { item: "Sandwich Ayam", qty: 1, price: 45000 }
+            ]
+        };
+
+        const modal = document.getElementById("menuModal");
+        const menuListElement = document.getElementById("menuList");
+        const finalTotalElement = document.getElementById("finalTotal");
+        const modalTitleElement = document.getElementById("modalTitle");
+
+        // --- FUNGSI RESERVASI (GAMBAR 1) ---
+
+        // Fungsi untuk menampilkan detail menu pesanan
+        function showMenuDetail(customerName, orderId) {
+            const items = orderData[orderId];
+            let total = 0;
+            let htmlContent = '';
+
+            items.forEach(item => {
+                const subtotal = item.qty * item.price;
+                total += subtotal;
+                
+                htmlContent += `
+                    <li>
+                        <span>${item.qty}x ${item.item}</span>
+                        <span>Rp ${(item.price).toLocaleString('id-ID')}</span>
+                    </li>
+                `;
+            });
+
+            modalTitleElement.textContent = `Detail Pesanan - ${customerName}`;
+            menuListElement.innerHTML = htmlContent;
+            finalTotalElement.textContent = `Rp ${total.toLocaleString('id-ID')}`;
+            modal.style.display = "block";
+        }
+
+        // Fungsi untuk mengubah status Reservasi
+        function updateReservasiStatus(reservasiId, currentStatus) {
+            const newStatus = prompt(`Ubah status Reservasi #${reservasiId} dari "${currentStatus}" menjadi: (Confirmed/Cancelled/Pending)`);
+            const button = document.querySelector(`#reservasi-${reservasiId} .status-btn`);
+
+            if (newStatus && button) {
+                const lowerStatus = newStatus.toLowerCase();
+                button.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+                button.className = `status-btn`; // Reset kelas
+                
+                if (lowerStatus === 'confirmed') {
+                    button.classList.add('status-confirmed');
+                } else if (lowerStatus === 'pending') {
+                    button.classList.add('status-pending');
+                } else if (lowerStatus === 'cancelled') {
+                    button.classList.add('status-cancelled');
+                } else {
+                    alert('Status tidak valid!');
+                    return;
+                }
+                
+                // Di sistem nyata, AJAX request akan dikirim ke server untuk menyimpan perubahan status
+                alert(`Status Reservasi #${reservasiId} berhasil diubah menjadi: ${button.textContent}`);
+            }
+        }
+
+        // --- FUNGSI KEHADIRAN STAF (GAMBAR 2) ---
+
+        // Fungsi untuk mengubah status Kehadiran Staf
+        function updateAbsensiStatus(stafId, currentStatus) {
+            const newStatus = prompt(`Ubah status Staf #${stafId} dari "${currentStatus}" menjadi: (Hadir/Absen)`);
+            const button = document.querySelector(`#staf-${stafId} .status-btn`);
+
+            if (newStatus && button) {
+                const lowerStatus = newStatus.toLowerCase();
+                button.textContent = newStatus.charAt(0).toUpperCase() + newStatus.slice(1);
+                button.className = `status-btn`; // Reset kelas
+                
+                if (lowerStatus === 'hadir') {
+                    button.classList.add('status-hadir');
+                } else if (lowerStatus === 'absen') {
+                    button.classList.add('status-absen');
+                } else {
+                    alert('Status kehadiran tidak valid!');
+                    return;
+                }
+                
+                // Di sistem nyata, AJAX request akan dikirim ke server untuk menyimpan perubahan status
+                alert(`Status Staf #${stafId} berhasil diubah menjadi: ${button.textContent}`);
+            }
+        }
+        
+        // --- FUNGSI GLOBAL (EDITABLE & MODAL) ---
+
+        // Fungsi untuk menutup modal
+        function closeModal() {
+            modal.style.display = "none";
+        }
+
+        // Fungsi untuk menyimpan data saat kolom editable kehilangan fokus (simulasi)
+        function saveData(id, fieldName) {
+            const newValue = event.target.textContent;
+            alert(`[SIMULASI] Data ID ${id}, Kolom '${fieldName}' diubah menjadi: ${newValue}`);
+            // Di aplikasi nyata, fungsi ini akan mengirimkan data ke server (AJAX)
+        }
+
+        // Menutup modal jika user klik di luar area modal
+        window.onclick = function(event) {
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

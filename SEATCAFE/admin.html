@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Admin | SeatCafé</title>
+
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* Style box login spesifik */
+.login-box {
+  width: 350px; margin: 100px auto; background: white; padding: 30px;
+  border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,.1);
+}
+/* Mengganti input dan button agar sesuai dengan style.css, tetapi mempertahankan width: 100% */
+.login-box input, .login-box button {
+  width: 100%; padding: 10px; margin-top: 10px; border-radius: 6px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>☕ SeatCafé</h1>
+  <nav>
+    <ul>
+      <li><a href="index.html">Beranda</a></li>
+      <li><a href="menu.html">Menu</a></li>
+      <li><a href="about.html">Tentang Kami</a></li>
+      <li><a href="unser.html"></a></li>
+      <li><a href="register-user.html">Login</a></li>
+      <li><a href="admin.html"></a></li>
+          <button id="modeToggle" aria-label="Toggle dark and light mode" style="background: none; border: none; cursor: pointer; color: white; padding: 0 5px; font-size: 1.2rem;">
+              ☀️
+          </button>
+      </li>
+    </ul>
+  </nav>
+</header>
+
+<div class="login-box">
+  <h2>Login Admin</h2>
+
+  <input id="adminUser" type="text" placeholder="Username Admin">
+  <input id="adminPass" type="password" placeholder="Password">
+
+  <button onclick="loginAdmin()">Login</button>
+
+  <p style="margin-top:15px; text-align: center;">
+    Login sebagai pengguna? <a href="unser.html">Klik di sini</a>
+  </p>
+</div>
+
+<footer>
+  <p>© 2025 SeatCafé. All rights reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+<script>
+function loginAdmin() {
+  let email = document.getElementById("adminUser").value;
+  let pass = document.getElementById("adminPass").value;
+
+  if (email === "" || pass === "") {
+    alert("Mohon isi semua data!");
+    return;
+  }
+
+  // 1. Ambil daftar pengguna dari Local Storage
+  const users = JSON.parse(localStorage.getItem('registeredUsers')) || [];
+  
+  // 2. Cek kredensial dan role (untuk akun yang terdaftar)
+  const foundAdmin = users.find(u => u.email === email && u.pass === pass && u.role === 'admin');
+
+  // 3. Tambahkan fallback untuk akun admin hardcoded
+  const isHardcodedAdmin = (email === "admin" && pass === "12345");
+  
+  // Gunakan akun yang ditemukan atau buat objek fallback untuk akun hardcoded
+  const adminAccount = foundAdmin || (isHardcodedAdmin ? { verificationCode: "123456" } : null);
+
+  if (adminAccount) {
+    
+    // --- LANGKAH VERIFIKASI KODE 2FA ---
+    // Gunakan kode 2FA yang tersimpan saat pendaftaran, atau fallback ke 123456
+    const storedCode = adminAccount.verificationCode || "123456"; 
+    
+    // Minta input kode dari Admin
+    const inputCode = prompt(`Verifikasi Admin: Masukkan kode 6 digit yang Anda dapatkan saat pendaftaran. (Contoh: ${storedCode}):`);
+
+    if (inputCode === storedCode) {
+        // Jika berhasil, simpan status login admin
+        localStorage.setItem("loggedUser", email);
+        localStorage.setItem("userRole", 'admin');
+        
+        alert("Login Admin dan Verifikasi berhasil!");
+        // Mengarahkan ke halaman dashboard admin
+        window.location.href = "admin-dashboard.html"; 
+    } else if (inputCode) {
+        alert("Kode verifikasi salah.");
+    } else {
+        alert("Verifikasi dibatalkan.");
+    }
+    // --- AKHIR LANGKAH VERIFIKASI ---
+
+  } else {
+    alert("Login gagal. Cek username dan password Anda, atau pastikan akun Anda memiliki hak akses Admin.");
+  }
+}
+</script>
+
+</body>
+</html>
